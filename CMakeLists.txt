@@ -1,6 +1,7 @@
 project(hydrogen LANGUAGES C)
 
 option(HYDROGEN_INTERFACE_LIBRARY "If set, the library will be added as an INTERFACE library with the given name instead of a regular library." OFF)
+option(HYDROGEN_CUSTOM_RANDOM "Whether to use a custom hydro_random_init function, avoid modifying libhydrogen on a new platform." OFF)
 
 if (HYDROGEN_INTERFACE_LIBRARY)
     add_library("${PROJECT_NAME}" INTERFACE)
@@ -27,6 +28,10 @@ if (HYDROGEN_INTERFACE_LIBRARY)
             INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>)
 
     target_sources("${PROJECT_NAME}" INTERFACE ${source_files} ${header_files})
+
+    if (HYDROGEN_CUSTOM_RANDOM)
+        target_compile_definitions("${PROJECT_NAME}" INTERFACE HYDRO_CUSTOM_RANDOM)
+    endif ()
 else ()
     cmake_minimum_required(VERSION 3.1)
 

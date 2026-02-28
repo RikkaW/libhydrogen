@@ -5,6 +5,9 @@ static TLS struct {
     uint8_t  available;
 } hydro_random_context;
 
+#ifdef HYDRO_CUSTOM_RANDOM
+#    include "random_custom.h"
+#else
 #if defined(AVR) && !defined(__unix__)
 #    include "random/avr.h"
 #elif (defined(ESP32) || defined(ESP8266)) && !defined(__unix__)
@@ -39,6 +42,7 @@ static TLS struct {
 #    include "random/cheriot.h"
 #else
 #    error Unsupported platform
+#endif
 #endif
 
 static void
